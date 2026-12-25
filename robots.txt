@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arcadactyl.com/sitemap.xml
