@@ -8,6 +8,7 @@
 :root { --night: #1a1e3b; --cream: #fef8f3; --coral: #ff5b3e; --yellow: #ffae1f; --link: #c92e0b; --line: rgba(26, 30, 59, .18);
   --field: var(--cream); --on: var(--night); --soft: #575b78; --b: var(--coral); --bi: var(--night); --bs: #bf3a22; --ring: var(--coral);
   --gut: max(20px, calc((100vw - 1240px) / 2)); --lean: -8.7deg; }
+.midnight-dossier { --field: #12312a; --on: #f5e9ce; --soft: #b7c9b8; --b: #b8201c; --bi: #fff6e2; --bs: #6d0f0d; --ring: #e8c75a; --room: url(img/room_midnight-dossier.webp); }
 .hearthside { --field: #073b49; --on: #fff4d8; --soft: #c3d6d2; --b: #f7c64f; --bi: #2a2006; --bs: #a87a1c; --ring: #f7c64f; --room: url(img/room_hearthside.webp); }
 .petalbrook { --field: #fde2ee; --on: #4a0750; --soft: #7b4280; --b: #be98fa; --bi: #33063a; --bs: #7a46c4; --ring: #a04be0; --room: url(img/room_petalbrook.webp); }
 .buttercloud { --field: #ece4ff; --on: #3b0a40; --soft: #674477; --b: #c93d88; --bi: #fff; --bs: #7f1a5c; --ring: #c93d88; }
@@ -92,6 +93,7 @@ a.phone:hover, a.pc-frame:hover { box-shadow: 0 0 0 4px var(--ring), 0 16px 34px
 .scene { position: absolute; inset: 0 0 0 -160px; overflow: hidden; transform: skewX(var(--lean)); }
 .flip .scene, .rig .scene { inset: 0 -160px 0 0; }
 .scene::before { content: ""; position: absolute; inset: 0 -160px; transform: skewX(calc(var(--lean) * -1)); background: var(--room) center / cover; }
+.midnight-dossier .scene::before { background-position: 100% 100%; }
 .petalbrook .scene::before { background: linear-gradient(rgb(253 226 238 / .4), rgb(253 226 238 / .4)), var(--room) center / cover; }
 .txt { align-self: center; padding: 64px var(--gut) 64px clamp(56px, 6vw, 96px); }
 .flip .txt { padding: 64px clamp(40px, 5vw, 72px) 64px var(--gut); }
@@ -103,6 +105,8 @@ a.phone:hover, a.pc-frame:hover { box-shadow: 0 0 0 4px var(--ring), 0 16px 34px
 .three { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.7vw, 24px); }
 .three .phone { --w: clamp(92px, 13.4vw, 196px); }
 .three .phone:nth-child(2) { --w: clamp(120px, 16.4vw, 240px); }
+.one { position: relative; }
+.one .pc-frame { --w: min(49vw, 700px); }
 .pair { position: relative; width: min(100%, 700px); padding: 10px 9% 30px 0; }
 .pair .pc-frame { --w: min(46vw, 620px); }
 .pair .phone { --w: clamp(96px, 12.6vw, 176px); position: absolute; right: 0; bottom: 0; }
@@ -122,8 +126,9 @@ th, td { padding: 14px 24px 14px 0; border-top: 1px solid var(--line); text-alig
 tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
 thead th, thead td { border: 0; }
 thead th { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
-tbody th { width: 24%; font-weight: 500; color: var(--soft); }
-td { width: 38%; }
+tbody th, thead td { width: 16%; }
+tbody th { font-weight: 500; color: var(--soft); }
+td { width: 28%; }
 
 /* a kit's own page: the playable device, and every screen to pick from */
 .play { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: "say rig" "pick rig"; grid-template-rows: auto 1fr; overflow: hidden; background: var(--field); color: var(--on); }
@@ -137,7 +142,7 @@ td { width: 38%; }
 .rig > * { position: relative; }
 .rig .scene { position: absolute; }
 .rig .phone { --w: clamp(212px, calc((100svh - 84px - 150px) * .458), min(372px, 27vw)); }
-.rig .btn { display: none; }
+.rig > .btn { display: none; }
 .strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .strip + h3, .pick p + h3 { margin-top: 16px; }
 .pick h3 { font-size: 15.5px; font-weight: 600; letter-spacing: 0; }
@@ -153,6 +158,47 @@ td { width: 38%; }
 .onpc .rig .pc-frame { --w: min(calc(100vw - 2 * var(--gut) - 372px), calc((100svh - 190px) * 1.72), 900px); }
 .onpc .strip button { flex-basis: calc((100% - 8px) / 2); border-radius: 7px; }
 .onpc .pick > p { margin-bottom: 18px; }
+
+/* a demo that is a real game (game.js): the monitor takes all the room the words leave, and the screens to start from lie in rows below */
+.play.arcade { grid-template-columns: calc(var(--gut) + 300px) minmax(0, 1fr); grid-template-areas: "say rig" "pick pick"; grid-template-rows: auto auto; }
+.arcade .say { align-self: center; padding: 48px 0 48px var(--gut); }
+.arcade h1 { font-size: clamp(38px, 4.1vw, 60px); }
+.arcade .rig { padding: 44px 40px 28px 64px; }
+.arcade .scene { left: 52px; }                                 /* the leaning edge clears the two buttons beside it */
+.arcade .rig .pc-frame { --w: min(calc(100vw - var(--gut) - 404px), calc((100svh - 254px) * 1.72), 1120px); }
+.arcade .bar button { display: flex; gap: 10px; align-items: center; width: auto; padding: 0 20px 0 14px; border-radius: 99px; font: 600 16px/1 Poppins, "Trebuchet MS", sans-serif; }
+.arcade .bar button:focus-visible { border-radius: 99px; }
+.arcade .pick { align-self: start; padding: 28px var(--gut) 56px; }
+.arcade .pick p { max-width: none; font-size: 17px; color: var(--on); }
+.arcade .strip { gap: 10px; margin-top: 14px; }
+.arcade .strip button { flex-basis: calc((100% - 70px) / 8); border-radius: 7px; }
+.cabinet { position: absolute; inset: 0; background: #0b1412; }
+.cabinet .turn, .cabinet iframe, .cabinet .start, .cabinet picture, .cabinet .start img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cabinet .start { display: grid; place-items: center; text-decoration: none; }
+.cabinet .start img { filter: brightness(.72); }
+.cabinet .start .btn { position: relative; display: flex; align-items: center; gap: 8px; padding: 15px 30px 16px 22px; font-size: 21px; }
+.cabinet .start svg { width: 26px; height: 26px; fill: currentColor; }
+.arcade.tight .start .btn { padding: 11px 22px 12px 14px; font-size: 17px; }
+.cabinet .start:focus-visible { outline: none; }
+.cabinet .start:focus-visible .btn { outline: 3px solid var(--ring); outline-offset: 3px; }
+.cabinet.on .start picture, .cabinet.on .start, .shut { display: none; }
+.arcade.tight .bar { display: none; }                         /* on a phone the game always fills the display; closed again, the monitor shows where it stands */
+.arcade.tight .cabinet.on:not(.open) .start { display: grid; }
+.arcade.tight .cabinet:not(.open) iframe { pointer-events: none; }
+.cabinet.open { position: fixed; z-index: 50; }
+.cabinet.open .turn { inset: auto; left: 50%; top: 50%; width: var(--fw); height: var(--fh); translate: -50% -50%; --fw: 100vw; --fh: 100vh; --side: 0px; }
+@supports (height: 100dvh) { .cabinet.open .turn { --fh: 100dvh; } }
+.cabinet.open iframe { width: calc(100% - var(--side)); }
+.cabinet.open:not(:fullscreen) .turn { --side: 52px; }
+.cabinet.open:not(:fullscreen) .shut { display: grid; }
+@media (pointer: coarse) { .cabinet.open .turn { --side: 52px; } .cabinet.open .shut { display: grid; } }      /* where no Esc key leaves full screen, a button beside the game does */
+.shut { position: absolute; right: 4px; top: 6px; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+.shut:hover { background: rgba(255, 255, 255, .16); }
+.shut svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+@media (orientation: portrait) and (max-width: 700px) {       /* an upright phone: the game lies on its side, so the phone is turned */
+  .cabinet.open .turn { --fw: 100vh; --fh: 100vw; transform: rotate(90deg); }
+  @supports (height: 100dvh) { .cabinet.open .turn { --fw: 100dvh; } }
+}
 
 .screen { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; isolation: isolate; touch-action: manipulation; }
 .screen img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; pointer-events: none; }
@@ -233,12 +279,15 @@ td { width: 38%; }
 /* the way to the other pages */
 .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .more a { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 300px; padding: 40px clamp(20px, 5vw, 72px); overflow: hidden; background: var(--field); color: var(--on); text-decoration: none; }
-.more a:first-child { padding-left: var(--gut); }
+.more a:first-child, .more .across + a { padding-left: var(--gut); }
 .more a:last-child { padding-right: var(--gut); }
 .more a:focus-visible { outline-offset: -6px; }
 .more strong { font-weight: 700; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.02em; }
 .more a:hover strong { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
 .more .phone { --w: 172px; position: absolute; right: 12%; top: 44px; rotate: 8.7deg; }
+.more .pc-frame { --w: min(38vw, 470px); position: absolute; right: calc(var(--gut) + 24px); top: 62px; margin: 0; rotate: 8.7deg; }
+.more .across { grid-column: 1 / -1; min-height: 320px; }
+.more .across strong, .more .across strong + span { padding-right: calc(min(38vw, 470px) + 60px); }
 .more .glass { display: block; }
 .more strong, .more strong + span { position: relative; padding-right: 230px; }
 .more a > span:last-child { text-wrap: balance; }
@@ -266,6 +315,8 @@ td { width: 38%; }
   .onpc .rig { padding: 32px var(--gut) 8px; }
   .onpc .rig .pc-frame { --w: min(calc(100vw - 2 * var(--gut)), 900px); }
   .onpc .strip button { flex-basis: calc((100% - 48px) / 7); }
+  .play.arcade { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "rig" "pick"; }
+  .arcade .rig .pc-frame { --w: calc(100vw - 40px); }
   .two, .foot .two, .shot, .shot.flip { grid-template-columns: minmax(0, 1fr); }
   .shot.flip figure { order: 0; }
 }
@@ -287,7 +338,7 @@ td { width: 38%; }
   .wall a { border-radius: 15px; }
   .band, .band.flip { grid-template-columns: minmax(0, 1fr); }
   .pic, .flip .pic { order: 0; padding: 44px 20px; }
-  .scene, .flip .scene, .rig .scene { inset: 0; transform: none; }
+  .scene, .flip .scene, .rig .scene, .arcade .scene { inset: 0; transform: none; }
   .scene::before { inset: 0; transform: none; }
   .txt, .flip .txt { padding: 34px 20px 52px; }
   .three { gap: 10px; }
@@ -296,19 +347,21 @@ td { width: 38%; }
   .pair { padding: 0 8% 26px 0; }
   .pair .pc-frame { --w: 82vw; }
   .pair .phone { --w: 24vw; }
+  .one .pc-frame { --w: 88vw; }
   .fontband .in { grid-template-columns: minmax(0, 1fr); padding: 52px 20px 52px; gap: 34px; }
   .play { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "rig" "pick"; }
   .play .say { padding: 34px 20px 30px; }
   .play .pick, .onpc .pick { padding: 26px 20px 36px; }
+  .arcade .rig { padding: 30px 20px 14px; }
   .rig { padding: 34px 20px 22px; }
   .rig .phone { --w: min(74vw, 320px); }
   .bar .more-room { display: none; }
-  .rig .btn { display: block; }
+  .rig > .btn { display: block; }
   .onpc .rig { padding: 6px 20px 0; }
-  .strip, .onpc .strip { flex-wrap: nowrap; overflow-x: auto; margin: 4px -20px 0; padding: 6px 20px 12px; gap: 10px; scrollbar-width: none; }
+  .strip, .onpc .strip, .arcade .strip { flex-wrap: nowrap; overflow-x: auto; margin: 4px -20px 0; padding: 6px 20px 12px; gap: 10px; scrollbar-width: none; }
   .strip::-webkit-scrollbar { display: none; }
   .strip button { flex: 0 0 74px; }
-  .onpc .strip button { flex: 0 0 148px; }
+  .onpc .strip button, .arcade .strip button { flex: 0 0 148px; }
   .list, .small { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .shot { gap: 20px; }
   .shot img { border-radius: 12px; }
@@ -322,13 +375,17 @@ td { width: 38%; }
   .title .go { margin-top: 4px; }
   .title .in { grid-template-columns: minmax(0, 1fr); }
   .more { grid-template-columns: minmax(0, 1fr); }
-  .more a, .more a:first-child, .more a:last-child { padding: 28px 20px; min-height: 190px; }
+  .more a, .more a:first-child, .more a:last-child, .more .across + a { padding: 28px 20px; min-height: 190px; }
   .more .phone { --w: 104px; right: 24px; top: 26px; }
+  .more .pc-frame { --w: 210px; right: -34px; top: 48px; }
+  .more .across { min-height: 190px; }
+  .more .across strong, .more .across strong + span { padding-right: 176px; }
   .more strong, .more strong + span { padding-right: 130px; }
-  thead th { font-size: 18px; }
-  table { font-size: 14.5px; line-height: 1.45; }
-  th, td { padding: 11px 12px 11px 0; }
-  tbody th { width: 23%; }
+  .wide { margin-right: -20px; }                              /* the table runs off the edge and slides; the row's name stays in view */
+  thead th { font-size: 17px; }
+  table { width: auto; min-width: 100%; font-size: 14.5px; line-height: 1.45; }
+  th, td { padding: 11px 14px 11px 0; min-width: 126px; }     /* the last kit peeks in, so it is clear that there is more */
+  tbody th, thead td:first-child { position: sticky; left: 0; min-width: 86px; width: 86px; background: var(--cream); }
 }
 @media (max-width: 380px) {
   .top img { height: 36px; }
